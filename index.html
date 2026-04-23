@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Planning Team Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-left">
+                <h1>DESIGN TEAM <span class="accent">DASHBOARD</span></h1>
+                <p class="subtitle">Real-time Project & Work Relationship Visualization</p>
+            </div>
+            <div class="header-right">
+                <button class="btn-work-entry" id="openModalBtn">업무 입력</button>
+                <div class="time-info">
+                    <span class="time-stamp">2026. 04. 23. 오후 1:30:00</span>
+                    <span class="status-badge">LIVE REFRESH</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Layout Grid -->
+        <main class="dashboard-grid">
+            <!-- Upper Section: Relationship Map -->
+            <section class="map-section">
+                <div class="section-header">
+                    <h2 id="mainVisualHeader">종합 업무 시각화 및 연결망</h2>
+                </div>
+                <div class="map-container" id="nodeMap">
+                    <!-- Zoom/Pan Wrapper -->
+                    <div class="zoom-wrapper" id="zoomWrapper">
+                        <svg class="connection-layer" id="dynamicLines">
+                            <!-- Dynamic lines will be injected here -->
+                        </svg>
+
+                        <div class="node node-edit" style="top: 50%; left: 35%;">
+                            <div class="node-glow"></div>
+                            <div class="node-content">
+                                <span class="node-label">편집 셀</span>
+                                <span class="node-val"></span>
+                            </div>
+                        </div>
+                        <div class="node node-video" style="top: 50%; left: 65%;">
+                            <div class="node-glow"></div>
+                            <div class="node-content">
+                                <span class="node-label">영상 셀</span>
+                                <span class="node-val"></span>
+                            </div>
+                        </div>
+                        <div class="node node-web" style="top: 70%; left: 50%;">
+                            <div class="node-glow"></div>
+                            <div class="node-content">
+                                <span class="node-label">웹 셀</span>
+                                <span class="node-val"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Section: Detailed Cards -->
+            <div class="bottom-cards">
+                <section class="card stats-card">
+                    <h3>최근 작업 현황</h3>
+                    <div class="stats-list">
+                        <div class="stat-item">
+                            <span class="label">Project Alpha</span>
+                            <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Campaign Beta</span>
+                            <div class="progress-bar"><div class="progress" style="width: 60%;"></div></div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Design System v2</span>
+                            <div class="progress-bar"><div class="progress" style="width: 40%; background: var(--accent-orange);"></div></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card achievement-card">
+                    <div class="card-header-with-btn">
+                        <h3 id="historyTitle">주요 업무 내용</h3>
+                        <button class="btn-mini-add" id="addHistoryBtn">입력</button>
+                    </div>
+                    <div class="history-log-container" id="historyLogContainer">
+                        <!-- Content will be injected dynamically -->
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Right Side: Monitoring -->
+        <aside class="side-monitoring">
+            <h3>실시간 작업 모니터링</h3>
+            <div class="monitor-display">
+                <img src="https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=2070&auto=format&fit=crop" alt="Work Visualization" class="monitor-img">
+                <div class="overlay-data">
+                    <div class="data-row"><span>UPTIME</span><strong>124:32:01</strong></div>
+                    <div class="data-row"><span>ACTIVE TASKS</span><strong>42</strong></div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Smart Work Entry Modal -->
+    <div id="workEntryModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="header-main-group">
+                    <div class="month-selector">
+                        <button id="prevMonth" class="btn-month-nav">&lt;</button>
+                        <span id="currentMonthDisplay">3월</span>
+                        <button id="nextMonth" class="btn-month-nav">&gt;</button>
+                    </div>
+                    <div class="header-titles">
+                        <h2>통합 업무 로그 스마트 입력</h2>
+                        <p>사내 인트라넷 업무 내역을 복사해서 붙여넣으세요.</p>
+                    </div>
+                </div>
+                <button id="closeModal" class="btn-close">&times;</button>
+            </div>
+            
+            <!-- Member Selection Bar -->
+            <div class="member-selection-bar">
+                <div class="member-buttons-scroll">
+                    <div class="member-cell-group leader-border">
+                        <span class="cell-label">팀장</span>
+                        <div class="member-group-buttons">
+                            <button class="btn-member" data-member="팀장-신혜영">신혜영 팀장</button>
+                        </div>
+                    </div>
+                    <div class="member-cell-group ux-border">
+                        <span class="cell-label">웹</span>
+                        <div class="member-group-buttons">
+                            <button class="btn-member" data-member="UX-정은혜">정은혜 (셀장)</button>
+                            <button class="btn-member" data-member="UX-김수현">김수현 선임</button>
+                            <button class="btn-member" data-member="UX-채선영">채선영 선임</button>
+                            <button class="btn-member" data-member="UX-허유나">허유나 선임</button>
+                            <button class="btn-member" data-member="UX-김정석">김정석 연구원</button>
+                        </div>
+                    </div>
+                    <div class="member-cell-group edit-border">
+                        <span class="cell-label">편집</span>
+                        <div class="member-group-buttons">
+                            <button class="btn-member" data-member="편집-최혜은">최혜은 선임(셀장)</button>
+                            <button class="btn-member" data-member="편집-마희연">마희연 선임</button>
+                            <button class="btn-member" data-member="편집-윤봄이">윤봄이 선임</button>
+                            <button class="btn-member" data-member="편집-이예진">이예진 선임</button>
+                            <button class="btn-member" data-member="편집-정지윤">정지윤 연구원</button>
+                        </div>
+                    </div>
+                    <div class="member-cell-group video-border">
+                        <span class="cell-label">영상</span>
+                        <div class="member-group-buttons">
+                            <button class="btn-member" data-member="영상-김태식">김태식 책임(셀장)</button>
+                            <button class="btn-member" data-member="영상-박지영">박지영 선임</button>
+                            <button class="btn-member" data-member="영상-최영환">최영환 선임</button>
+                            <button class="btn-member" data-member="영상-권순호">권순호 연구원</button>
+                            <button class="btn-member" data-member="영상-양숙영">양숙영 연구원</button>
+                            <button class="btn-member" data-member="영상-정두휘">정두휘 연구원</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-body-column">
+                <!-- Top Section: Bulk Input Area -->
+                <section class="bulk-input-section">
+                    <div class="input-header">
+                        <div class="input-info">
+                            <span class="badge">STEP 1</span>
+                            <strong>기입자 선택 후 업무 내용 붙여넣기</strong>
+                        </div>
+                        <button id="processBatch" class="btn-batch-process">데이터 분석 및 로그 생성</button>
+                    </div>
+                    <textarea id="bulkPasteArea" placeholder="03일 (화)	 08:34	  	  	  [BS-26-기획-04] AI	o.영상제작	... 이런 형식으로 복사한 내용을 붙여넣으세요."></textarea>
+                </section>
+
+                <!-- Bottom Section: Analysis Results -->
+                <section class="analysis-results-section">
+                    <div class="results-header">
+                        <div class="input-info">
+                            <span class="badge">STEP 2</span>
+                            <strong>분석 결과 및 히스토리</strong>
+                        </div>
+                        <div class="history-actions">
+                            <button id="clearHistory" class="btn-clear">기록 초기화</button>
+                            <button id="saveToDashboard" class="btn-save-all">최종 대시보드 반영</button>
+                        </div>
+                    </div>
+                    <div class="smart-table-container">
+                        <table class="work-table smart-table">
+                            <thead>
+                                <tr>
+                                    <th>날짜</th>
+                                    <th>출근/상태</th>
+                                    <th>프로젝트</th>
+                                    <th>업무내용</th>
+                                    <th>기입자</th>
+                                    <th>결과</th>
+                                </tr>
+                            </thead>
+                            <tbody id="smartTableBody">
+                                <!-- Analysis results will appear here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
